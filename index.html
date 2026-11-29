@@ -25,6 +25,7 @@
     .gallery img{width:100%;height:auto;display:block;border-radius:10px}
     .gallery figcaption{font-size:12.5px;color:var(--muted);margin-top:6px}
     .soon{margin:0;color:var(--muted);font-size:14.5px}
+    .resume{display:none;color:#2b3237;font-size:14px;line-height:1.72}.resume.active{display:block}.resume h3{font-size:15px;font-weight:650;margin:20px 0 7px;color:var(--ink)}.resume h3:first-child{margin-top:0}.resume h4{font-size:14px;font-weight:600;margin:12px 0 4px;color:#252c31}.resume p{margin:5px 0}.resume ul{margin:5px 0;padding-left:20px}.resume li{margin:4px 0}
     .page{max-width:700px;margin:0 auto;padding:36px 22px 56px}
     .top{display:flex;justify-content:flex-end;margin-bottom:34px}
     .langs{font-size:13px;color:var(--muted);background:var(--pill);border-radius:999px;padding:3px}
@@ -76,8 +77,7 @@
       <button class="nav" data-panel="pics" data-i="navPics">Pictures</button>
       <div class="sep"></div>
       <button class="nav" data-panel="cv" data-i="navCV">CV</button>
-      <button class="nav" data-panel="recs" data-i="navRecs">Recommendations</button>
-      <button class="nav" data-panel="ach" data-i="navAch">Achievements</button>
+            <button class="nav" data-panel="ach" data-i="navAch">Achievements</button>
     </nav>
     <main>
     <div class="page" style="padding-bottom:0"><div class="top"><div class="langs" aria-label="Language selector"><button class="lang" data-lang="en">EN</button><button class="lang" data-lang="zh">简中</button><button class="lang" data-lang="ko">한국어</button></div></div>
@@ -208,12 +208,95 @@
       </div></section>
       </div>
       <div class="panel" id="panel-cv">
-      <section><h2 data-i="navCV">CV</h2><p><a class="pill" href="https://claude.ai/artifact/LDc1Jt8KMZRkzd1nyd1BGj#2185a577-515c" target="_blank" rel="noopener noreferrer" data-i="cvLink">View résumé</a></p></section>
-      </div>
-      <div class="panel" id="panel-recs">
-      <section><h2 data-i="navRecs">Recommendations</h2>
-        <p><a class="pill" href="https://claude.ai/artifact/39XMLAvrqF4e6qgU7GwWis#da0cc050-b992" target="_blank" rel="noopener noreferrer" data-i="recLink1">Recommendation letter 1</a></p>
-        <p><a class="pill" href="https://claude.ai/artifact/6K9q2NrU5eNDK5HcnCD8uG#004989ce-c90f" target="_blank" rel="noopener noreferrer" data-i="recLink2">Recommendation letter 2</a></p>
+      <section><h2 data-i="navCV">CV</h2>
+        <article class="resume" data-resume="zh">
+          <h3>基本信息</h3>
+          <p><strong>洪俊佑（홍준우）· 2004 年出生 · 韩国籍 · 匈牙利布达佩斯</strong></p>
+          <p>GitHub：<a href="https://github.com/JunwooHong" target="_blank" rel="noopener noreferrer">github.com/JunwooHong</a></p>
+          <p>ELTE 计算机科学本科生（预计 2027 年毕业），喜欢机器人，主要关注具身智能方向，也关注计算机视觉与人机交互。目前在做一个基于摄像头的手势接口，让人用简单的手势指挥 Unitree Go2 四足机器人。</p>
+          <h3>教育背景</h3>
+          <p><strong>厄特沃什·罗兰大学（ELTE）· 计算机科学学士（信息学院）· 布达佩斯，匈牙利 — 2024 — 2027（预计）</strong></p>
+          <p>修读课程包括算法与数据结构、操作系统、人工智能、软件技术、概率与统计；编译原理在读。</p>
+          <h3>奖学金</h3>
+          <ul><li>Stipendium Hungaricum 奖学金（匈牙利政府面向国际学生）— 2025 — 2027，已获得</li><li>Pieces of Hope 奖学金 — 2026 年 9 月 — 2027 年 6 月</li></ul>
+          <h3>项目经历</h3>
+          <h4>Go2 手势控制 · 本科毕业项目 — 2026 至今</h4>
+          <p>摄像头用 MediaPipe 实时识别手势，稳定识别结果，并在机器人移动前先预览路径。指令通过 Unitree SDK 2 发送给 Unitree Go2；实体测试采用人工监督和失效保护流程，并用离线回归测试检查识别逻辑。</p>
+          <p>技术：Python、MediaPipe、OpenCV、MuJoCo、Unitree SDK 2。代码：<a href="https://github.com/JunwooHong/go2-gesture-control" target="_blank" rel="noopener noreferrer">github.com/JunwooHong/go2-gesture-control</a></p>
+          <h4>TurtleBot3 自主巡逻机器人 · 团队项目（4 人）— 2022</h4>
+          <p>机器人沿路径点巡逻，用 LiDAR 检测附近物体，用 OpenCV 识别彩色目标，并通过 Arduino 继电器触发一把玩具气枪。</p>
+          <p>我负责树莓派与 Arduino 的串口通信（pyserial），以及基于 SLAM 和导航的巡逻功能。</p>
+          <p>技术：ROS 2、TurtleBot3 Burger、SLAM、Navigation、LiDAR、OpenCV、Raspberry Pi、Arduino</p>
+          <h3>经历</h3>
+          <h4>Pieces of Hope（匈牙利 NGO）· 实习生 — 2026 年 11 月 — 2027 年 5 月</h4>
+          <p>开发网页应用和数据库记录志愿者服务时长，并通过手机照片识别志愿者人脸、登记相应时长。每月两次到街头，向无家可归者发放衣物、袜子、面包、被子等生活用品。</p>
+          <h4>韩语教师 · 匈牙利布达佩斯 — 2 年多</h4>
+          <p>有两年多的韩语教学经历。</p>
+          <h3>技能与语言</h3>
+          <p><strong>编程：</strong>Python、C++、C、C#、Java、JavaScript、Haskell、SQL</p>
+          <p><strong>机器人与视觉：</strong>MediaPipe、OpenCV、MuJoCo、ROS 2、Unitree SDK 2、ONNX Runtime</p>
+          <p><strong>系统与网页：</strong>Linux / WSL、TCP/UDP sockets、Oracle Database、网页开发、Git / GitHub</p>
+          <p><strong>语言：</strong>韩语（母语）· 中文（母语）· 英语（流利）· 匈牙利语（A2）</p>
+        </article>
+        <article class="resume" data-resume="en">
+          <h3>Profile</h3>
+          <p><strong>Junwoo Hong (Daniel Hong · 홍준우) · Born 2004 · South Korean · Budapest, Hungary</strong></p>
+          <p>GitHub: <a href="https://github.com/JunwooHong" target="_blank" rel="noopener noreferrer">github.com/JunwooHong</a></p>
+          <p>Computer science undergraduate at ELTE (expected 2027) who loves robotics and focuses on embodied intelligence, with additional interests in computer vision and human–robot interaction. Currently building a camera-based gesture interface that lets a person direct a Unitree Go2 quadruped with simple hand poses.</p>
+          <h3>Education</h3>
+          <p><strong>Eötvös Loránd University (ELTE) · B.Sc. in Computer Science, Faculty of Informatics · Budapest, Hungary — 2024 — 2027 (expected)</strong></p>
+          <p>Coursework includes algorithms and data structures, operating systems, artificial intelligence, software technology, and probability and statistics; compilers in progress.</p>
+          <h3>Scholarships</h3>
+          <ul><li>Stipendium Hungaricum Scholarship (Hungarian government scholarship for international students) — 2025 — 2027, awarded</li><li>Pieces of Hope Scholarship — Sep 2026 — Jun 2027</li></ul>
+          <h3>Projects</h3>
+          <h4>Go2 gesture control · BSc thesis project — 2026 – present</h4>
+          <p>A camera reads hand poses in real time with MediaPipe, stabilizes the detections, and previews a path before the robot moves. Commands go to the Unitree Go2 through Unitree SDK 2. Physical tests are supervised and fail closed, and offline regression tests check the recognition logic.</p>
+          <p>Tech: Python, MediaPipe, OpenCV, MuJoCo, Unitree SDK 2. Code: <a href="https://github.com/JunwooHong/go2-gesture-control" target="_blank" rel="noopener noreferrer">github.com/JunwooHong/go2-gesture-control</a></p>
+          <h4>Autonomous patrol robot on a TurtleBot3 · Team project (4 members) — 2022</h4>
+          <p>A robot that patrols an area along waypoints, detects nearby objects with LiDAR, recognizes colored targets with OpenCV, and triggers a toy airsoft pistol through an Arduino relay.</p>
+          <p>My part: the Raspberry Pi–Arduino serial link (pyserial) and the SLAM- and navigation-based patrol.</p>
+          <p>Tech: ROS 2, TurtleBot3 Burger, SLAM, Navigation, LiDAR, OpenCV, Raspberry Pi, Arduino</p>
+          <h3>Experience</h3>
+          <h4>Pieces of Hope (NGO, Hungary) · Intern — Nov 2026 — May 2027</h4>
+          <p>Developing a web app and database to track volunteer hours, using phone photos to recognize volunteers’ faces and record their hours.</p>
+          <p>Twice a month, going out on the streets to hand out daily necessities (clothes, socks, bread, blankets, and more) to people experiencing homelessness.</p>
+          <h4>Korean language teacher · Budapest, Hungary — 2+ years</h4>
+          <p>More than two years of experience teaching Korean.</p>
+          <h3>Skills and languages</h3>
+          <p><strong>Programming:</strong> Python, C++, C, C#, Java, JavaScript, Haskell, SQL</p>
+          <p><strong>Robotics &amp; vision:</strong> MediaPipe, OpenCV, MuJoCo, ROS 2, Unitree SDK 2, ONNX Runtime</p>
+          <p><strong>Systems &amp; web:</strong> Linux / WSL, TCP/UDP sockets, Oracle Database, web development, Git / GitHub</p>
+          <p><strong>Languages:</strong> Korean (native) · Chinese (native) · English (fluent) · Hungarian (A2)</p>
+        </article>
+        <article class="resume" data-resume="ko">
+          <h3>인적 사항</h3>
+          <p><strong>홍준우 (Daniel Hong) · 2004년생 · 한국 국적 · 헝가리 부다페스트</strong></p>
+          <p>GitHub: <a href="https://github.com/JunwooHong" target="_blank" rel="noopener noreferrer">github.com/JunwooHong</a></p>
+          <p>ELTE 컴퓨터과학(CS) 학사 과정 재학생(2027년 졸업 예정)입니다. 로보틱스를 좋아하고 체화 지능(Embodied Intelligence) 분야에 관심이 있으며, 컴퓨터 비전과 인간–로봇 상호작용에도 관심이 있습니다. 현재 간단한 손동작으로 Unitree Go2 사족보행 로봇을 지휘하는 카메라 기반 제스처 인터페이스를 만들고 있습니다.</p>
+          <h3>학력</h3>
+          <p><strong>외트뵈시 로란드 대학교(ELTE) · 컴퓨터과학 학사(정보학부) · 헝가리 부다페스트 — 2024 — 2027(졸업 예정)</strong></p>
+          <p>알고리즘과 자료구조, 운영체제, 인공지능, 소프트웨어 기술, 확률과 통계 등을 이수했고 컴파일러 과목을 수강 중입니다.</p>
+          <h3>장학금</h3>
+          <ul><li>Stipendium Hungaricum 장학금(헝가리 정부의 외국인 유학생 장학금) — 2025 — 2027, 수혜</li><li>Pieces of Hope 장학금 — 2026년 9월 — 2027년 6월</li></ul>
+          <h3>프로젝트</h3>
+          <h4>Go2 제스처 제어 · 학사 졸업 프로젝트 — 2026 – 현재</h4>
+          <p>카메라가 MediaPipe로 손동작을 실시간 인식하고 결과를 안정화하며, 로봇이 움직이기 전에 경로를 미리 보여 줍니다. 명령은 Unitree SDK 2를 통해 Unitree Go2에 전달합니다. 실물 시험은 감독 하에 fail-closed 방식으로 진행하고, 오프라인 회귀 테스트로 인식 로직을 검증합니다.</p>
+          <p>기술: Python, MediaPipe, OpenCV, MuJoCo, Unitree SDK 2. 코드: <a href="https://github.com/JunwooHong/go2-gesture-control" target="_blank" rel="noopener noreferrer">github.com/JunwooHong/go2-gesture-control</a></p>
+          <h4>TurtleBot3 자율주행 순찰 로봇 · 팀 프로젝트(4명) — 2022</h4>
+          <p>waypoint를 따라 구역을 순찰하고, LiDAR로 주변 물체를 감지하며, OpenCV로 색상 표적을 식별해 Arduino 릴레이로 장난감 전동건을 작동시키는 로봇입니다.</p>
+          <p>라즈베리파이–Arduino 시리얼 연동(pyserial)과 SLAM·navigation 기반 순찰 기능을 맡았습니다.</p>
+          <p>기술: ROS 2, TurtleBot3 Burger, SLAM, Navigation, LiDAR, OpenCV, Raspberry Pi, Arduino</p>
+          <h3>경력</h3>
+          <h4>Pieces of Hope (헝가리 NGO) · 인턴 — 2026년 11월 — 2027년 5월</h4>
+          <p>봉사 시간을 기록하는 웹 앱과 데이터베이스를 개발하고, 휴대전화 사진에서 봉사자의 얼굴을 인식해 활동 시간을 기록합니다. 매달 두 번 거리로 나가 노숙인에게 의류, 양말, 빵, 이불 등 생활용품을 나눠 줍니다.</p>
+          <h4>한국어 강사 · 헝가리 부다페스트 — 2년 이상</h4>
+          <p>2년 넘게 한국어를 가르친 경험이 있습니다.</p>
+          <h3>기술 및 언어</h3>
+          <p><strong>프로그래밍:</strong> Python, C++, C, C#, Java, JavaScript, Haskell, SQL</p>
+          <p><strong>로보틱스 · 비전:</strong> MediaPipe, OpenCV, MuJoCo, ROS 2, Unitree SDK 2, ONNX Runtime</p>
+          <p><strong>시스템 · 웹:</strong> Linux / WSL, TCP/UDP 소켓, Oracle Database, 웹 개발, Git / GitHub</p>
+          <p><strong>언어:</strong> 한국어(모국어) · 중국어(모국어) · 영어(유창) · 헝가리어(A2)</p>
+        </article>
       </section>
       </div>
       <div class="panel" id="panel-ach">
@@ -245,6 +328,7 @@
       document.documentElement.lang=lang==='zh'?'zh-CN':lang;
       document.title=copy[lang].pageTitle;
       document.querySelectorAll('[data-i]').forEach(el=>{const v=copy[lang][el.dataset.i];if(v)el.innerHTML=v});
+      document.querySelectorAll('.resume').forEach(el=>el.classList.toggle('active',el.dataset.resume===lang));
       document.querySelectorAll('.videos.youtube').forEach(el=>{el.hidden=lang==='zh'});
       document.querySelectorAll('.lang').forEach(b=>b.classList.toggle('active',b.dataset.lang===lang));
       try{localStorage.setItem('portfolio-language',lang)}catch(e){}
